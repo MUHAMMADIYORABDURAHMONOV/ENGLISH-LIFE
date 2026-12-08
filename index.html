@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ENGLISH LIFE - Zamonaviy ingliz tili o'quv markazi. IELTS, CEFR, General English, Speaking Club va boshqa kurslar.">
+    <title>ENGLISH LIFE | Zamonaviy Ingliz Tili O'quv Markazi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-xl fixed-top custom-navbar" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+                <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="brand-text">
+                    <span class="brand-title">ENGLISH <span>LIFE</span></span>
+                    <small class="brand-subtitle d-none d-sm-block" data-i18n="brand_sub">LANGUAGE ACADEMY</small>
+                </div>
+            </a>
+
+            <div class="d-flex align-items-center gap-2 order-xl-3">
+                <select id="languageSelector" class="form-select form-select-sm custom-lang-select" aria-label="Language Select">
+                    <option value="uz">O‘zbek 🇺🇿</option>
+                    <option value="en">English 🇬🇧</option>
+                    <option value="ru">Русский 🇷🇺</option>
+                </select>
+
+                <button id="themeToggleBtn" class="btn btn-icon-theme" type="button" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+
+                <div id="guestAuthButtons" class="d-none d-md-flex align-items-center gap-2">
+                    <button class="btn btn-outline-primary btn-sm px-3 rounded-pill fw-semibold" data-bs-toggle="modal" data-bs-target="#loginModal" data-i18n="nav_login">Kirish</button>
+                    <button class="btn btn-primary btn-sm px-3 rounded-pill fw-semibold" data-bs-toggle="modal" data-bs-target="#registerModal" data-i18n="nav_register">Ro‘yxatdan o‘tish</button>
+                </div>
+
+                <div id="userProfileDropdown" class="dropdown d-none">
+                    <button class="btn btn-primary btn-sm dropdown-toggle rounded-pill px-3 d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-user-circle"></i>
+                        <span id="navUserName">Foydalanuvchi</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 custom-dropdown">
+                        <li>
+                            <button class="dropdown-item py-2" data-bs-toggle="modal" data-bs-target="#profileModal">
+                                <i class="fa-solid fa-id-card me-2 text-primary"></i>
+                                <span data-i18n="nav_profile">Mening profilim</span>
+                            </button>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <button class="dropdown-item py-2 text-danger" id="logoutBtn">
+                                <i class="fa-solid fa-right-from-bracket me-2"></i>
+                                <span data-i18n="nav_logout">Chiqish</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavContent" aria-controls="navbarNavContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars fs-4"></i>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse order-xl-2" id="navbarNavContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-xl-0 gap-xl-1">
+                    <li class="nav-item"><a class="nav-link active" href="#home" data-i18n="nav_home">Bosh sahifa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about" data-i18n="nav_about">Biz haqimizda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#courses" data-i18n="nav_courses">Kurslar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#teachers" data-i18n="nav_teachers">O‘qituvchilar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#schedule" data-i18n="nav_schedule">Dars jadvali</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#online-test" data-i18n="nav_test">Online test</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#results" data-i18n="nav_results">Natijalar</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#blog" data-i18n="nav_blog">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact" data-i18n="nav_contact">Aloqa</a></li>
+                </ul>
+
+                <div id="mobileAuthButtons" class="d-flex d-md-none gap-2 mt-3 pb-2">
+                    <button class="btn btn-outline-primary w-50 rounded-pill" data-bs-toggle="modal" data-bs-target="#loginModal" data-i18n="nav_login">Kirish</button>
+                    <button class="btn btn-primary w-50 rounded-pill" data-bs-toggle="modal" data-bs-target="#registerModal" data-i18n="nav_register">Ro‘yxatdan o‘tish</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="hero-bg-shapes"><div class="shape-1"></div><div class="shape-2"></div></div>
+        <div class="container position-relative z-2">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="hero-badge mb-3">
+                        <i class="fa-solid fa-star text-warning me-2"></i>
+                        <span data-i18n="hero_badge">#1 Zamonaviy Ingliz Tili Akademiyasi</span>
+                    </div>
+                    <h1 class="hero-title mb-4" data-i18n="hero_title">Kelajagingiz eshiklarini <span>ENGLISH LIFE</span> bilan oching!</h1>
+                    <p class="hero-desc mb-4" data-i18n="hero_desc">Xalqaro IELTS 8.5+ va CEFR C1/C2 darajasidagi tajribali ustozlar, innovatsion metodika va kafolatlangan natija. Noldan professional darajagacha biz bilan o‘rganing!</p>
+                    <div class="d-flex flex-wrap gap-3 mb-5">
+                        <a href="#courses" class="btn btn-primary btn-lg rounded-pill px-4 shadow-primary">
+                            <span data-i18n="hero_btn_courses">Kurslarni ko‘rish</span>
+                            <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </a>
+                        <a href="#online-test" class="btn btn-outline-light btn-lg rounded-pill px-4 hero-secondary-btn">
+                            <i class="fa-solid fa-laptop-code me-2"></i>
+                            <span data-i18n="hero_btn_test">Bepul daraja testi</span>
+                        </a>
+                    </div>
+                    <div class="row g-3 hero-mini-stats">
+                        <div class="col-4"><div class="mini-stat-box"><h4 class="mb-0 fw-bold">8.5+</h4><small data-i18n="hero_stat_1">Maksimal IELTS</small></div></div>
+                        <div class="col-4"><div class="mini-stat-box"><h4 class="mb-0 fw-bold">96%</h4><small data-i18n="hero_stat_2">Muvaffaqiyat</small></div></div>
+                        <div class="col-4"><div class="mini-stat-box"><h4 class="mb-0 fw-bold">20+</h4><small data-i18n="hero_stat_3">Maxsus kurslar</small></div></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt="ENGLISH LIFE Students" class="img-fluid rounded-4 shadow-lg hero-main-img fallback-img">
+                        <div class="floating-card card-top">
+                            <div class="icon-circle bg-success text-white"><i class="fa-solid fa-certificate"></i></div>
+                            <div><h6 class="mb-0 fw-bold">IELTS & CEFR</h6><small class="text-muted" data-i18n="hero_float_1">Rasmiy tayyorlov markazi</small></div>
+                        </div>
+                        <div class="floating-card card-bottom">
+                            <div class="icon-circle bg-primary text-white"><i class="fa-solid fa-users"></i></div>
+                            <div><h6 class="mb-0 fw-bold">4,500+</h6><small class="text-muted" data-i18n="hero_float_2">Mamnun bitiruvchilar</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center g-5 mb-5">
+                <div class="col-lg-6">
+                    <div class="about-img-grid">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" alt="English Life Classroom" class="img-fluid rounded-4 shadow-lg fallback-img">
+                        <div class="experience-badge"><span class="years">8+</span><span class="text" data-i18n="about_exp_years">Yillik Tajriba</span></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <span class="section-subtitle" data-i18n="about_badge">BIZ HAQIMIZDA</span>
+                    <h2 class="section-title mb-3" data-i18n="about_title">Nima uchun aynan ENGLISH LIFE o‘quv markazi?</h2>
+                    <p class="text-muted-custom mb-4" data-i18n="about_history"><strong>ENGLISH LIFE</strong> 2018-yilda tashkil etilgan bo‘lib, qisqa vaqt ichida minglab yoshlarning xalqaro universitetlarga kirishi va ingliz tilida erkin muloqot qilishiga yo‘l ochdi. Bizning maqsadimiz — har bir o‘quvchiga individual yondashuv asosida sifatli va zamonaviy ta’lim berish.</p>
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6"><div class="feature-item"><i class="fa-solid fa-chalkboard-user text-primary"></i><div><h6 class="fw-bold mb-1" data-i18n="about_feat_1_title">Tajribali o‘qituvchilar</h6><p class="small text-muted-custom mb-0" data-i18n="about_feat_1_desc">IELTS 8.0 - 9.0 va CELTA sertifikatiga ega ustozlar.</p></div></div></div>
+                        <div class="col-sm-6"><div class="feature-item"><i class="fa-solid fa-laptop-file text-primary"></i><div><h6 class="fw-bold mb-1" data-i18n="about_feat_2_title">Zamonaviy ta’lim</h6><p class="small text-muted-custom mb-0" data-i18n="about_feat_2_desc">Oxford va Cambridge interaktiv dasturlari asosida.</p></div></div></div>
+                        <div class="col-sm-6"><div class="feature-item"><i class="fa-solid fa-bullseye text-primary"></i><div><h6 class="fw-bold mb-1" data-i18n="about_feat_3_title">Maqsad va vazifalar</h6><p class="small text-muted-custom mb-0" data-i18n="about_feat_3_desc">Til to‘sig‘ini yo‘qotish va yuqori xalqaro ballar olish.</p></div></div></div>
+                        <div class="col-sm-6"><div class="feature-item"><i class="fa-solid fa-trophy text-primary"></i><div><h6 class="fw-bold mb-1" data-i18n="about_feat_4_title">O‘quvchilar yutuqlari</h6><p class="small text-muted-custom mb-0" data-i18n="about_feat_4_desc">1200+ dan ortiq IELTS 7.0+ va CEFR C1 egalari.</p></div></div></div>
+                    </div>
+                    <button class="btn btn-primary rounded-pill px-4 py-2 enroll-trigger-btn" data-course="General English" data-i18n="about_cta">Bepul sinov darsiga yozilish</button>
+                </div>
+            </div>
+            <div class="row g-4 mt-2">
+                <div class="col-6 col-lg-3"><div class="stat-card text-center"><div class="stat-icon"><i class="fa-solid fa-user-graduate"></i></div><h3 class="stat-number">4,850+</h3><p class="stat-label mb-0" data-i18n="stat_students">O‘quvchilar soni</p></div></div>
+                <div class="col-6 col-lg-3"><div class="stat-card text-center"><div class="stat-icon"><i class="fa-solid fa-person-chalkboard"></i></div><h3 class="stat-number">35+</h3><p class="stat-label mb-0" data-i18n="stat_teachers">O‘qituvchilar soni</p></div></div>
+                <div class="col-6 col-lg-3"><div class="stat-card text-center"><div class="stat-icon"><i class="fa-solid fa-book-open-reader"></i></div><h3 class="stat-number">20+</h3><p class="stat-label mb-0" data-i18n="stat_courses">Kurslar soni</p></div></div>
+                <div class="col-6 col-lg-3"><div class="stat-card text-center"><div class="stat-icon"><i class="fa-solid fa-award"></i></div><h3 class="stat-number">3,900+</h3><p class="stat-label mb-0" data-i18n="stat_graduates">Bitiruvchilar soni</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="courses" class="section-padding bg-alt">
+        <div class="container">
+            <div class="text-center max-w-700 mx-auto mb-4">
+                <span class="section-subtitle" data-i18n="courses_badge">O‘QUV DASTURLARI</span>
+                <h2 class="section-title" data-i18n="courses_title">Barcha Ingliz Tili Kurslarimiz</h2>
+                <p class="text-muted-custom" data-i18n="courses_desc">Har bir yosh va bilim darajasi uchun maxsus ishlab chiqilgan 20 ta mukammal o‘quv kursidan o‘zingizga mosini tanlang.</p>
+            </div>
+            <div class="row g-3 justify-content-between align-items-center mb-4">
+                <div class="col-lg-8">
+                    <div class="d-flex flex-wrap gap-2" id="courseFilterButtons">
+                        <button class="btn btn-primary btn-sm rounded-pill px-3 filter-btn active" data-filter="all" data-i18n="filter_all">Barchasi (20)</button>
+                        <button class="btn btn-outline-primary btn-sm rounded-pill px-3 filter-btn" data-filter="general" data-i18n="filter_general">General & Levels</button>
+                        <button class="btn btn-outline-primary btn-sm rounded-pill px-3 filter-btn" data-filter="exam" data-i18n="filter_exam">IELTS & CEFR</button>
+                        <button class="btn btn-outline-primary btn-sm rounded-pill px-3 filter-btn" data-filter="skills" data-i18n="filter_skills">Skills & Speaking</button>
+                        <button class="btn btn-outline-primary btn-sm rounded-pill px-3 filter-btn" data-filter="special" data-i18n="filter_special">Kids, Business & Pro</button>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="input-group">
+                        <span class="input-group-text custom-input-addon"><i class="fa-solid fa-search"></i></span>
+                        <input type="text" id="courseSearchInput" class="form-control custom-input" placeholder="Kurs nomini qidiring..." data-i18n-placeholder="search_course_placeholder">
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4" id="coursesContainer"></div>
+        </div>
+    </section>
+
+    <section id="teachers" class="section-padding">
+        <div class="container">
+            <div class="text-center max-w-700 mx-auto mb-5">
+                <span class="section-subtitle" data-i18n="teachers_badge">PROFESSIONAL JAMOA</span>
+                <h2 class="section-title" data-i18n="teachers_title">Bizning Tajribali O‘qituvchilarimiz</h2>
+                <p class="text-muted-custom" data-i18n="teachers_desc">Xalqaro sertifikatlarga ega, ko‘p yillik pedagogik tajribali va o‘z ishining haqiqiy ustalari bilan tanishing.</p>
+            </div>
+            <div class="row g-4" id="teachersContainer"></div>
+        </div>
+    </section>
+
+    <section id="schedule" class="section-padding bg-alt">
+        <div class="container">
+            <div class="text-center max-w-700 mx-auto mb-4">
+                <span class="section-subtitle" data-i18n="schedule_badge">QULAY VAQT VA FORMAT</span>
+                <h2 class="section-title" data-i18n="schedule_title">Darslar Jadvali (Online va Offline)</h2>
+                <p class="text-muted-custom" data-i18n="schedule_desc">O‘zingizga qulay vaqt va formatdagi (markazda offline yoki masofaviy online) guruhlarni tanlang va joy band qiling.</p>
+            </div>
+            <div class="d-flex justify-content-center gap-2 mb-4">
+                <button class="btn btn-primary btn-sm rounded-pill px-4 schedule-filter-btn active" data-type="all" data-i18n="sched_all">Barcha guruhlar</button>
+                <button class="btn btn-outline-primary btn-sm rounded-pill px-4 schedule-filter-btn" data-type="Offline" data-i18n="sched_offline">Offline (Markazda)</button>
+                <button class="btn btn-outline-primary btn-sm rounded-pill px-4 schedule-filter-btn" data-type="Online" data-i18n="sched_online">Online (Zoom/Platforma)</button>
+            </div>
+            <div class="card custom-card border-0 shadow-sm overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 custom-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="th_course">Kurs nomi</th>
+                                <th data-i18n="th_teacher">O‘qituvchi</th>
+                                <th data-i18n="th_days">Dars kunlari</th>
+                                <th data-i18n="th_time">Boshlanish vaqti</th>
+                                <th data-i18n="th_duration">Davomiyligi</th>
+                                <th data-i18n="th_group">Guruh nomi</th>
+                                <th data-i18n="th_format">Dars turi</th>
+                                <th class="text-end" data-i18n="th_action">Amal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scheduleTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="online-test" class="section-padding">
+        <div class="container">
+            <div class="text-center max-w-700 mx-auto mb-5">
+                <span class="section-subtitle" data-i18n="test_badge">INTERAKTIV SINOV</span>
+                <h2 class="section-title" data-i18n="test_title">Online Ingliz Tili Daraja Testi</h2>
+                <p class="text-muted-custom" data-i18n="test_desc">4 ta yo‘nalishdan birini tanlang, 10 ta savolga javob bering va o‘z darajangiz hamda mos kurs tavsiyasini darhol bilib oling!</p>
+            </div>
+            <div id="testSelectionArea" class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="test-category-card text-center h-100">
+                        <div class="test-cat-icon bg-primary-subtle text-primary"><i class="fa-solid fa-spell-check"></i></div>
+                        <h5 class="fw-bold mb-2">Grammar Test</h5>
+                        <p class="small text-muted-custom mb-3" data-i18n="test_grammar_desc">Zamonlar, artikllar, modal fe’llar va murakkab grammatik konstruksiyalar bo‘yicha 10 ta savol.</p>
+                        <div class="badge bg-secondary-subtle text-secondary mb-3">10 Savol • 10 Daqiqa</div>
+                        <button class="btn btn-primary w-100 rounded-pill start-test-btn" data-category="grammar" data-i18n="btn_start_test">Testni boshlash</button>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="test-category-card text-center h-100">
+                        <div class="test-cat-icon bg-success-subtle text-success"><i class="fa-solid fa-book-bookmark"></i></div>
+                        <h5 class="fw-bold mb-2">Vocabulary Test</h5>
+                        <p class="small text-muted-custom mb-3" data-i18n="test_vocab_desc">So‘z boyligi, sinonimlar, idiomalar va akademik iboralar bo‘yicha 10 ta savol.</p>
+                        <div class="badge bg-secondary-subtle text-secondary mb-3">10 Savol • 10 Daqiqa</div>
+                        <button class="btn btn-primary w-100 rounded-pill start-test-btn" data-category="vocabulary" data-i18n="btn_start_test">Testni boshlash</button>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="test-category-card text-center h-100">
+                        <div class="test-cat-icon bg-warning-subtle text-warning"><i class="fa-solid fa-glasses"></i></div>
+                        <h5 class="fw-bold mb-2">Reading Test</h5>
+                        <p class="small text-muted-custom mb-3" data-i18n="test_reading_desc">Matnlarni tushunish, tahlil qilish va asosiy g‘oyani topishga qaratilgan 10 ta savol.</p>
+                        <div class="badge bg-secondary-subtle text-secondary mb-3">10 Savol • 15 Daqiqa</div>
+                        <button class="btn btn-primary w-100 rounded-pill start-test-btn" data-category="reading" data-i18n="btn_start_test">Testni boshlash</button>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="test-category-card text-center h-100">
+                        <div class="test-cat-icon bg-info-subtle text-info"><i class="fa-solid fa-headphones"></i></div>
+                        <h5 class="fw-bold mb-2">Listening Test</h5>
+                        <p class="small text-muted-custom mb-3" data-i18n="test_listening_desc">Audio dialog va nutqlarni eshitib tushunish (audio ssenariy + ovozli o‘qish) bo‘yicha 10 ta savol.</p>
+                        <div class="badge bg-secondary-subtle text-secondary mb-3">10 Savol • 12 Daqiqa</div>
+                        <button class="btn btn-primary w-100 rounded-pill start-test-btn" data-category="listening" data-i18n="btn_start_test">Testni boshlash</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quizWorkspace" class="d-none">
+                <div class="card custom-card border-0 shadow-lg p-4 p-md-5 max-w-850 mx-auto">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-4 gap-2">
+                        <div>
+                            <span class="badge bg-primary rounded-pill px-3 py-2 mb-1" id="quizCategoryBadge">Grammar Test</span>
+                            <h5 class="mb-0 fw-bold" id="quizQuestionCounter">Savol 1 / 10</h5>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="progress-wrapper" style="width: 140px;">
+                                <div class="progress" style="height: 8px;"><div id="quizProgressBar" class="progress-bar bg-primary" role="progressbar" style="width: 10%;"></div></div>
+                            </div>
+                            <button type="button" class="btn btn-outline-danger btn-sm rounded-pill" id="exitQuizBtn" data-i18n="btn_exit_test">Chiqish</button>
+                        </div>
+                    </div>
+                    <div id="quizContextBox" class="alert alert-info border-0 rounded-3 mb-4 d-none">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <strong id="quizContextTitle"><i class="fa-solid fa-book-open me-2"></i>Matn / Audio</strong>
+                            <button type="button" id="playAudioBtn" class="btn btn-sm btn-primary rounded-pill d-none"><i class="fa-solid fa-volume-high me-1"></i> <span data-i18n="btn_listen_audio">Audioni tinglash</span></button>
+                        </div>
+                        <p id="quizContextText" class="mb-0 small"></p>
+                    </div>
+                    <h4 class="fw-bold mb-4" id="quizQuestionText">Savol matni...</h4>
+                    <div id="quizOptionsContainer" class="d-flex flex-column gap-3 mb-4"></div>
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" id="prevQuestionBtn" disabled><i class="fa-solid fa-arrow-left me-2"></i><span data-i18n="btn_prev">Oldingi savol</span></button>
+                        <button type="button" class="btn btn-primary rounded-pill px-4" id="nextQuestionBtn"><span data-i18n="btn_next">Keyingi savol</span><i class="fa-solid fa-arrow-right ms-2"></i></button>
+                        <button type="button" class="btn btn-success rounded-pill px-4 d-none" id="finishQuizBtn"><i class="fa-solid fa-check-circle me-2"></i><span data-i18n="btn_finish">Testni yakunlash</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quizResultArea" class="d-none">
+                <div class="card custom-card border-0 shadow-lg p-4 p-md-5 max-w-850 mx-auto text-center">
+                    <div class="result-trophy-circle mx-auto mb-3"><i class="fa-solid fa-trophy text-warning fs-1"></i></div>
+                    <h3 class="fw-bold mb-2" data-i18n="test_result_title">Test Natijangiz Tayyor!</h3>
+                    <p class="text-muted-custom mb-4" id="resultCategoryText">Grammar Test natijasi</p>
+                    <div class="row g-3 justify-content-center mb-4">
+                        <div class="col-4 col-md-3"><div class="p-3 rounded-3 bg-primary-subtle"><h3 class="fw-bold text-primary mb-0" id="resultPercentage">80%</h3><small class="text-muted-custom" data-i18n="res_percent">Natija foizi</small></div></div>
+                        <div class="col-4 col-md-3"><div class="p-3 rounded-3 bg-success-subtle"><h3 class="fw-bold text-success mb-0" id="resultCorrectCount">8</h3><small class="text-muted-custom" data-i18n="res_correct">To‘g‘ri javob</small></div></div>
+                        <div class="col-4 col-md-3"><div class="p-3 rounded-3 bg-danger-subtle"><h3 class="fw-bold text-danger mb-0" id="resultWrongCount">2</h3><small class="text-muted-custom" data-i18n="res_wrong">Noto‘g‘ri javob</small></div></div>
+                    </div>
+                    <div class="alert alert-primary border-0 rounded-4 p-4 mb-4 text-start">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                            <div>
+                                <span class="badge bg-primary mb-2" id="recommendedLevelBadge">Daraja: Intermediate (B1)</span>
+                                <h5 class="fw-bold mb-1" id="recommendedCourseTitle">Tavsiya etilgan kurs: Intermediate B1</h5>
+                                <p class="small mb-0" id="recommendedCourseDesc">Sizning bilimingiz yaxshi shakllangan.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary rounded-pill px-4 flex-shrink-0" id="enrollRecommendedBtn" data-i18n="btn_enroll_now">Kursga yozilish</button>
+                        </div>
+                    </div>
+                    <div class="text-start mb-4">
+                        <h5 class="fw-bold mb-3" data-i18n="res_review_title">Savollar tahlili:</h5>
+                        <div id="quizReviewList" class="d-flex flex-column gap-2"></div>
+                    </div>
+                    <div class="d-flex justify-content-center gap-3">
+                        <button type="button" class="btn btn-primary rounded-pill px-4" id="retakeQuizBtn"><i class="fa-solid fa-rotate-right me-2"></i><span data-i18n="btn_retake">Testni qayta ishlash</span></button>
+                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" id="chooseAnotherTestBtn" data-i18n="btn_other_test">Boshqa test tanlash</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="results" class="section-padding bg-alt">
+        <div class="container">
+            <div class="text-center max-w-700 mx-auto mb-5">
+                <span class="section-subtitle" data-i18n="results_badge">FAXRLI BITIRUVCHILAR</span>
+                <h2 class="section-title" data-i18n="results_title">O‘quvchilarimizning Yuqori Natijalari</h2>
+                <p class="text-muted-custom" data-i18n="results_desc">ENGLISH LIFE o‘quvchilari tomonidan qo‘lga kiritilgan haqiqiy xalqaro IELTS va CEFR sertifikatlari.</p>
+            </div>
+            <div class="row g-4" id="studentResultsContainer"></div>
+        </div>
+    </section>
+
+    <section id="blog" class="section-padding">
+        <div class="container">
+            <div class="text-center max-w-700 mx-auto mb-5">
+                <span class="section-subtitle" data-i18n="blog_badge">FOYDALI RESURSLAR</span>
+                <h2 class="section-title" data-i18n="blog_title">Blog va Foydali Maslahatlar</h2>
+                <p class="text-muted-custom" data-i18n="blog_desc">Ingliz tilini tez o‘rganish, IELTS sirlari, grammatika va so‘z boyligini oshirish bo‘yicha 10 ta foydali maqola.</p>
+            </div>
+            <div class="row g-4" id="blogContainer"></div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding bg-alt">
+        <div class="container">
+            <div class="text-center max-w-700 mx-auto mb-5">
+                <span class="section-subtitle" data-i18n="contact_badge">BOG‘LANISH</span>
+                <h2 class="section-title" data-i18n="contact_title">Biz Bilan Aloqaga Chiqing</h2>
+                <p class="text-muted-custom" data-i18n="contact_desc">Savollaringiz bormi? Bizga xabar qoldiring yoki markazimizga tashrif buyuring. Mutaxassislarimiz sizga bajonidil yordam berishadi.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="card custom-card border-0 shadow-sm p-4 h-100">
+                        <h4 class="fw-bold mb-4" data-i18n="contact_info_title">Aloqa ma’lumotlari</h4>
+                        <div class="d-flex align-items-start gap-3 mb-4"><div class="contact-icon-box"><i class="fa-solid fa-location-dot"></i></div><div><h6 class="fw-bold mb-1" data-i18n="contact_address_lbl">Manzilimiz:</h6><p class="text-muted-custom mb-0" data-i18n="contact_address_val">Toshkent shahri, Amir Temur shoh ko‘chasi, 108-uy (Bodomzor metro yonida)</p></div></div>
+                        <div class="d-flex align-items-start gap-3 mb-4"><div class="contact-icon-box"><i class="fa-solid fa-phone-volume"></i></div><div><h6 class="fw-bold mb-1" data-i18n="contact_phone_lbl">Telefon raqamlar:</h6><p class="text-muted-custom mb-0">+998 (90) 123-45-67<br>+998 (71) 200-88-99</p></div></div>
+                        <div class="d-flex align-items-start gap-3 mb-4"><div class="contact-icon-box"><i class="fa-solid fa-envelope"></i></div><div><h6 class="fw-bold mb-1">Email:</h6><p class="text-muted-custom mb-0">info@englishlife.uz<br>admission@englishlife.uz</p></div></div>
+                        <div class="d-flex align-items-start gap-3 mb-4"><div class="contact-icon-box"><i class="fa-solid fa-clock"></i></div><div><h6 class="fw-bold mb-1" data-i18n="contact_hours_lbl">Ish vaqti:</h6><p class="text-muted-custom mb-0" data-i18n="contact_hours_val">Dushanba – Shanba: 08:00 dan 21:00 gacha</p></div></div>
+                        <div class="mt-auto pt-3 border-top">
+                            <h6 class="fw-bold mb-3" data-i18n="contact_socials_lbl">Ijtimoiy tarmoqlarimiz:</h6>
+                            <div class="d-flex gap-2">
+                                <a href="https://t.me" target="_blank" class="btn btn-outline-primary rounded-pill px-3"><i class="fa-brands fa-telegram me-1"></i> Telegram</a>
+                                <a href="https://instagram.com" target="_blank" class="btn btn-outline-danger rounded-pill px-3"><i class="fa-brands fa-instagram me-1"></i> Instagram</a>
+                                <a href="https://youtube.com" target="_blank" class="btn btn-outline-secondary rounded-pill px-3"><i class="fa-brands fa-youtube me-1"></i> YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="card custom-card border-0 shadow-sm p-4 mb-4">
+                        <h4 class="fw-bold mb-3" data-i18n="contact_form_title">Xabar yuborish</h4>
+                        <form id="contactForm" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6"><label class="form-label fw-semibold" data-i18n="form_name">Ismingiz *</label><input type="text" class="form-control custom-input" id="contactName" required placeholder="Ali Valiyev"></div>
+                                <div class="col-md-6"><label class="form-label fw-semibold" data-i18n="form_phone">Telefon raqamingiz *</label><input type="tel" class="form-control custom-input" id="contactPhone" required placeholder="+998 90 123 45 67"></div>
+                                <div class="col-12"><label class="form-label fw-semibold" data-i18n="form_subject">Mavzu</label><input type="text" class="form-control custom-input" id="contactSubject" placeholder="IELTS kurslari haqida savol"></div>
+                                <div class="col-12"><label class="form-label fw-semibold" data-i18n="form_message">Xabaringiz *</label><textarea class="form-control custom-input" id="contactMessage" rows="3" required placeholder="Savolingizni yozing..."></textarea></div>
+                                <div class="col-12"><button type="submit" class="btn btn-primary rounded-pill px-5 py-2 fw-semibold"><i class="fa-solid fa-paper-plane me-2"></i><span data-i18n="btn_send_msg">Xabarni yuborish</span></button></div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card custom-card border-0 shadow-sm overflow-hidden">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2995.635877781529!2d69.28188731542423!3d41.33853497926871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b5bc3472597%3A0x4b0a5c1b8a0d5c0!2sAmir%20Temur%20Avenue%2C%20Tashkent%2C%20Uzbekistan!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="ENGLISH LIFE Location Map"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-section text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-secondary">
+                <div class="col-lg-4">
+                    <a class="d-flex align-items-center gap-2 text-decoration-none text-white mb-3" href="#home">
+                        <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <span class="fs-4 fw-bold">ENGLISH <span class="text-info">LIFE</span></span>
+                    </a>
+                    <p class="text-white-50 small mb-3" data-i18n="footer_desc">ENGLISH LIFE — zamonaviy metodika, xalqaro darajadagi ustozlar va kafolatlangan natijalar maskani. Ingliz tilini biz bilan oson va samarali o‘rganing!</p>
+                    <div class="d-flex gap-2">
+                        <a href="https://t.me" target="_blank" class="footer-social-link"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="footer-social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://facebook.com" target="_blank" class="footer-social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://youtube.com" target="_blank" class="footer-social-link"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-bold text-uppercase mb-3" data-i18n="footer_links_title">Bo‘limlar</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#home" data-i18n="nav_home">Bosh sahifa</a></li>
+                        <li><a href="#about" data-i18n="nav_about">Biz haqimizda</a></li>
+                        <li><a href="#courses" data-i18n="nav_courses">Kurslar</a></li>
+                        <li><a href="#teachers" data-i18n="nav_teachers">O‘qituvchilar</a></li>
+                        <li><a href="#schedule" data-i18n="nav_schedule">Dars jadvali</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold text-uppercase mb-3" data-i18n="footer_courses_title">Mashhur kurslar</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#courses">IELTS Preparation</a></li>
+                        <li><a href="#courses">CEFR Preparation</a></li>
+                        <li><a href="#courses">General English</a></li>
+                        <li><a href="#courses">Speaking Club</a></li>
+                        <li><a href="#courses">Business English</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="fw-bold text-uppercase mb-3" data-i18n="footer_contact_title">Tezkor aloqa</h6>
+                    <ul class="list-unstyled text-white-50 small d-flex flex-column gap-2">
+                        <li><i class="fa-solid fa-location-dot text-info me-2"></i> Toshkent, Amir Temur ko‘chasi, 108</li>
+                        <li><i class="fa-solid fa-phone text-info me-2"></i> +998 (90) 123-45-67</li>
+                        <li><i class="fa-solid fa-envelope text-info me-2"></i> info@englishlife.uz</li>
+                        <li><i class="fa-solid fa-clock text-info me-2"></i> Dush - Shan: 08:00 - 21:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-4 small text-white-50">
+                <p class="mb-2 mb-md-0">&copy; 2026 <strong>ENGLISH LIFE</strong>. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></p>
+                <p class="mb-0">Designed & Developed for Excellence in Education</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content custom-modal border-0 shadow-lg">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h4 class="modal-title fw-bold" data-i18n="reg_modal_title">Ro‘yxatdan o‘tish</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="registerForm" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label fw-semibold" data-i18n="reg_firstname">Ism *</label><input type="text" class="form-control custom-input" id="regFirstName" required placeholder="Sardor"></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold" data-i18n="reg_lastname">Familiya *</label><input type="text" class="form-control custom-input" id="regLastName" required placeholder="Karimov"></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold" data-i18n="reg_phone">Telefon raqam *</label><input type="tel" class="form-control custom-input" id="regPhone" required placeholder="+998901234567"></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold" data-i18n="reg_email">Email *</label><input type="email" class="form-control custom-input" id="regEmail" required placeholder="sardor@mail.uz"></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold" data-i18n="reg_age">Yosh *</label><input type="number" class="form-control custom-input" id="regAge" min="6" max="80" required placeholder="19"></div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold" data-i18n="reg_level">Ingliz tili darajasi *</label>
+                                <select class="form-select custom-input" id="regLevel" required>
+                                    <option value="Beginner (A1)">Beginner (A1)</option>
+                                    <option value="Elementary (A2)">Elementary (A2)</option>
+                                    <option value="Pre-Intermediate">Pre-Intermediate</option>
+                                    <option value="Intermediate (B1)">Intermediate (B1)</option>
+                                    <option value="Upper-Intermediate (B2)">Upper-Intermediate (B2)</option>
+                                    <option value="Advanced (C1)">Advanced (C1)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6"><label class="form-label fw-semibold" data-i18n="reg_password">Parol *</label><input type="password" class="form-control custom-input" id="regPassword" required minlength="6" placeholder="Kamida 6 ta belgi"></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold" data-i18n="reg_confirm_password">Parolni tasdiqlash *</label><input type="password" class="form-control custom-input" id="regConfirmPassword" required minlength="6" placeholder="Parolni qayta kiriting"></div>
+                        </div>
+                        <div id="regErrorAlert" class="alert alert-danger mt-3 d-none small"></div>
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 mt-4 fw-semibold" data-i18n="btn_register_submit">Ro‘yxatdan o‘tish</button>
+                    </form>
+                    <p class="text-center small mt-3 mb-0"><span data-i18n="have_account">Allaqachon hisobingiz bormi?</span> <a href="#" class="fw-bold text-primary" data-bs-toggle="modal" data-bs-target="#loginModal" data-i18n="nav_login">Kirish</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal border-0 shadow-lg">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <h4 class="modal-title fw-bold" data-i18n="login_modal_title">Shaxsiy kabinetga kirish</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="loginForm" novalidate>
+                        <div class="mb-3"><label class="form-label fw-semibold" data-i18n="login_identifier">Telefon raqam yoki Email *</label><input type="text" class="form-control custom-input" id="loginIdentifier" required placeholder="+998901234567 yoki email"></div>
+                        <div class="mb-3"><label class="form-label fw-semibold" data-i18n="reg_password">Parol *</label><input type="password" class="form-control custom-input" id="loginPassword" required placeholder="••••••"></div>
+                        <div id="loginErrorAlert" class="alert alert-danger d-none small"></div>
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 mt-2 fw-semibold" data-i18n="btn_login_submit">Kirish</button>
+                    </form>
+                    <p class="text-center small mt-3 mb-0"><span data-i18n="no_account">Hisobingiz yo‘qmi?</span> <a href="#" class="fw-bold text-primary" data-bs-toggle="modal" data-bs-target="#registerModal" data-i18n="nav_register">Ro‘yxatdan o‘tish</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="profileModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content custom-modal border-0 shadow-lg">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold"><i class="fa-solid fa-user-graduate text-primary me-2"></i><span data-i18n="profile_modal_title">O‘quvchi Profili</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <div class="col-md-5 border-end">
+                            <div class="text-center mb-3">
+                                <div class="profile-avatar-circle mx-auto mb-2"><i class="fa-solid fa-user fs-1 text-primary"></i></div>
+                                <h5 class="fw-bold mb-0" id="profFullName">Ism Familiya</h5>
+                                <span class="badge bg-primary-subtle text-primary mt-1" id="profLevel">Intermediate B1</span>
+                            </div>
+                            <ul class="list-group list-group-flush small">
+                                <li class="list-group-item bg-transparent px-0 d-flex justify-content-between"><span class="text-muted-custom">Telefon:</span><strong id="profPhone">+998901234567</strong></li>
+                                <li class="list-group-item bg-transparent px-0 d-flex justify-content-between"><span class="text-muted-custom">Email:</span><strong id="profEmail">user@mail.uz</strong></li>
+                                <li class="list-group-item bg-transparent px-0 d-flex justify-content-between"><span class="text-muted-custom">Yosh:</span><strong id="profAge">20</strong></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-7">
+                            <h6 class="fw-bold mb-2" data-i18n="prof_enrolled_courses">Yozilgan kurslarim:</h6>
+                            <div id="profCoursesList" class="mb-4 small"><p class="text-muted-custom">Hozircha kurslarga yozilmagansiz.</p></div>
+                            <h6 class="fw-bold mb-2" data-i18n="prof_test_history">Oxirgi test natijalarim:</h6>
+                            <div id="profTestsList" class="small"><p class="text-muted-custom">Hozircha test topshirmagansiz.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="enrollModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal border-0 shadow-lg">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold" data-i18n="enroll_modal_title">Kursga yozilish</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="enrollForm" novalidate>
+                        <div class="row g-3">
+                            <div class="col-md-6"><label class="form-label fw-semibold" data-i18n="reg_firstname">Ism *</label><input type="text" class="form-control custom-input" id="enrollFirstName" required></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold" data-i18n="reg_lastname">Familiya *</label><input type="text" class="form-control custom-input" id="enrollLastName" required></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold" data-i18n="reg_phone">Telefon *</label><input type="tel" class="form-control custom-input" id="enrollPhone" required placeholder="+998 90 123 45 67"></div>
+                            <div class="col-md-6"><label class="form-label fw-semibold" data-i18n="reg_age">Yosh *</label><input type="number" class="form-control custom-input" id="enrollAge" min="6" max="80" required></div>
+                            <div class="col-12"><label class="form-label fw-semibold" data-i18n="enroll_selected_course">Tanlangan kurs *</label><select class="form-select custom-input" id="enrollCourseSelect" required></select></div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold" data-i18n="enroll_format">Dars turi *</label>
+                                <select class="form-select custom-input" id="enrollFormat" required>
+                                    <option value="Offline (Markazda)">Offline (O‘quv markazida)</option>
+                                    <option value="Online (Masofaviy)">Online (Zoom / Jonli efir)</option>
+                                </select>
+                            </div>
+                            <div class="col-12"><label class="form-label fw-semibold" data-i18n="enroll_comment">Izoh (ixtiyoriy)</label><textarea class="form-control custom-input" id="enrollComment" rows="2" placeholder="Qulay vaqt yoki qo'shimcha savol..."></textarea></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 mt-4 fw-semibold" data-i18n="btn_submit_enroll">Arizani yuborish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="detailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content custom-modal border-0 shadow-lg">
+                <div class="modal-header border-bottom">
+                    <h5 class="modal-title fw-bold" id="detailsModalTitle">Batafsil ma’lumot</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="detailsModalBody"></div>
+                <div class="modal-footer border-top-0" id="detailsModalFooter">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal" data-i18n="btn_close">Yopish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

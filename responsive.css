@@ -1,0 +1,182 @@
+/* ==========================================================================
+   ENGLISH LIFE - RESPONSIVE STYLESHEET (responsive.css)
+   Breakpoints: Desktop, Laptop, Tablet, Android & iPhone Mobile Screens
+   ========================================================================== */
+
+/* Large Laptops & Small Desktops (<= 1199.98px) */
+@media (max-width: 1199.98px) {
+    .navbar-collapse {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+        padding: 16px;
+        margin-top: 12px;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .navbar-nav .nav-link {
+        padding: 10px 14px !important;
+    }
+
+    .hero-title {
+        font-size: 2.65rem;
+    }
+}
+
+/* Tablets (<= 991.98px) */
+@media (max-width: 991.98px) {
+    .section-padding {
+        padding: 70px 0;
+    }
+
+    .hero-section {
+        padding: 125px 0 75px;
+        text-align: center;
+    }
+
+    .hero-badge {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-section .d-flex.flex-wrap {
+        justify-content: center;
+    }
+
+    .hero-main-img {
+        height: 360px;
+    }
+
+    .floating-card.card-top {
+        left: 10px;
+        top: 15px;
+    }
+
+    .floating-card.card-bottom {
+        right: 10px;
+        bottom: 15px;
+    }
+
+    .about-img-grid img {
+        height: 340px;
+    }
+
+    .section-title {
+        font-size: 1.95rem;
+    }
+}
+
+/* Mobile Landscape & Large Phones (<= 767.98px) */
+@media (max-width: 767.98px) {
+    .hero-title {
+        font-size: 2.15rem;
+    }
+
+    .hero-desc {
+        font-size: 0.98rem;
+    }
+
+    .hero-main-img {
+        height: 290px;
+    }
+
+    .floating-card {
+        padding: 10px 14px;
+        border-radius: 12px;
+    }
+
+    .floating-card h6 {
+        font-size: 0.85rem;
+    }
+
+    .floating-card small {
+        font-size: 0.7rem;
+    }
+
+    .icon-circle {
+        width: 36px;
+        height: 36px;
+        font-size: 1rem;
+    }
+
+    .experience-badge {
+        padding: 12px 18px;
+        right: 14px;
+        bottom: -14px;
+    }
+
+    .experience-badge .years {
+        font-size: 1.5rem;
+    }
+
+    .stat-card {
+        padding: 20px 14px;
+    }
+
+    .stat-number {
+        font-size: 1.6rem;
+    }
+
+    #profileModal .border-end {
+        border-end: none !important;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 16px;
+    }
+}
+
+/* Small Phones - iPhone SE / Compact Android (<= 480px) */
+@media (max-width: 480px) {
+    .brand-title {
+        font-size: 1.05rem;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.05rem;
+    }
+
+    .custom-lang-select {
+        font-size: 0.75rem;
+        padding-left: 8px;
+        padding-right: 22px;
+    }
+
+    .btn-icon-theme {
+        width: 32px;
+        height: 32px;
+    }
+
+    .hero-title {
+        font-size: 1.85rem;
+    }
+
+    .hero-section .btn-lg {
+        width: 100%;
+        font-size: 0.95rem;
+    }
+
+    .mini-stat-box {
+        padding: 10px 8px;
+    }
+
+    .mini-stat-box h4 {
+        font-size: 1.15rem;
+    }
+
+    .section-title {
+        font-size: 1.65rem;
+    }
+
+    .floating-card.card-top {
+        display: none;
+    }
+
+    .floating-card.card-bottom {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        animation: none;
+        width: 85%;
+    }
+}
